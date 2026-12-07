@@ -1,3 +1,888 @@
-<!DOCTYPE html>
 
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="Riley Sellers, school librarianship, educational technology and instructional design." name="description"/><title>Well, That Wasn’t Planned | Riley Sellers</title><link href="style.css" rel="stylesheet"/><script defer="" src="site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header><div class="nav"><a class="brand" href="index.html">Riley Sellers<span aria-hidden="true">.</span></a><nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#research">Research</a><a href="index.html#credentials">Credentials</a><a href="index.html#contact">Contact</a></nav><button aria-pressed="false" class="toggle" id="contrast">High contrast</button></div></header><main class="detail" id="main"><a href="index.html#work">← All work</a><p class="meta">Literature / 2026 / Audio project</p><h1>Well, That Wasn’t Planned</h1><p class="lead">A booktalk in podcast format.</p><h2 style="font-size:2rem">Project overview</h2><p>A creative audio approach to introducing young adult books and encouraging reading interest.</p><p><strong>Focus:</strong> Booktalks · Audio storytelling</p><section class="artifact"><h2>Listen to the booktalk</h2><audio controls="" preload="none" src="assets/booktalk.m4a">Your browser does not support embedded audio.</audio><p><a class="cta plain" download="" href="assets/booktalk.m4a">Download audio</a></p><p class="artifact-note">A transcript is not currently included.</p></section></main><footer class="wrap"><a href="index.html">Riley Sellers</a> · <a href="https://sites.google.com/view/rileysellersmlisportfolio/home">USC academic portfolio</a> · <a href="https://www.linkedin.com/in/rileydsellers">LinkedIn</a></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fourth Read: Well, That Wasn't Planned, a young adult literature podcast by Riley Sellers.">
+
+  <title>Well, That Wasn’t Planned | Riley Sellers</title>
+
+  <link href="style.css" rel="stylesheet">
+  <script defer src="site.js"></script>
+
+  <style>
+
+    .podcast-feature {
+      padding: 28px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      margin: 24px 0;
+    }
+
+    .podcast-feature h3 {
+      margin-top: 12px;
+      margin-bottom: 8px;
+    }
+
+    .podcast-feature audio {
+      display: block;
+      width: 100%;
+      margin: 24px 0;
+    }
+
+    .podcast-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .podcast-actions .cta {
+      margin: 0;
+    }
+
+    .chapter-list {
+      display: grid;
+      gap: 8px;
+      margin: 20px 0;
+    }
+
+    .chapter-button {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .chapter-button:hover {
+      border-color: var(--wine);
+    }
+
+    .chapter-time {
+      color: var(--wine);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .chapter-label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .chapter-label small {
+      color: var(--muted);
+    }
+
+    .transcript-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .transcript-controls button {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--wine);
+      padding: 8px 14px;
+    }
+
+    .transcript-section {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      margin: 12px 0;
+      padding: 18px;
+    }
+
+    .transcript-section summary {
+      color: var(--wine);
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .transcript-content {
+      margin-top: 22px;
+    }
+
+    .transcript-line {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      align-items: start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .transcript-line:last-child {
+      border-bottom: 0;
+    }
+
+    .transcript-line p {
+      margin: 0;
+      line-height: 1.8;
+    }
+
+    .timestamp {
+      border: 0;
+      background: transparent;
+      color: var(--wine);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      font-weight: 650;
+      font-size: .85rem;
+      font-variant-numeric: tabular-nums;
+      padding: 5px 0;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .timestamp:focus-visible,
+    .chapter-button:focus-visible,
+    .transcript-controls button:focus-visible {
+      outline: 3px solid var(--wine);
+      outline-offset: 4px;
+    }
+
+    .accessibility-note {
+      border-left: 3px solid var(--wine);
+      padding: 10px 18px;
+      margin: 28px 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .playback-status {
+      color: var(--muted);
+      font-size: .85rem;
+      min-height: 1.5em;
+    }
+
+    @media (max-width: 600px) {
+
+      .podcast-feature {
+        padding: 18px;
+      }
+
+      .transcript-line {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      .transcript-section {
+        padding: 14px;
+      }
+
+    }
+
+    @media print {
+
+      header,
+      footer,
+      audio,
+      .podcast-actions,
+      .chapter-list,
+      .transcript-controls,
+      .playback-status {
+        display: none !important;
+      }
+
+      body {
+        background: white;
+        color: black;
+      }
+
+      .transcript-section {
+        background: white;
+        border: none;
+      }
+
+      .transcript-section summary {
+        color: black;
+      }
+
+      .transcript-line {
+        break-inside: avoid;
+      }
+
+      .timestamp {
+        color: black;
+        text-decoration: none;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+
+    <div class="nav">
+
+      <a class="brand" href="index.html">
+        Riley Sellers<span aria-hidden="true">.</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+
+        <a href="index.html#work">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#credentials">Credentials</a>
+        <a href="index.html#contact">Contact</a>
+
+      </nav>
+
+      <button
+        aria-pressed="false"
+        class="toggle"
+        id="contrast">
+        High contrast
+      </button>
+
+    </div>
+
+  </header>
+
+  <main class="detail" id="main">
+
+    <a href="index.html#work">← All work</a>
+
+    <p class="meta">
+      Literature / 2026 / Audio project
+    </p>
+
+    <h1>Well, That Wasn’t Planned</h1>
+
+    <p class="lead">
+      Three books, three very different stories,
+      and life not going to plan.
+    </p>
+
+    <h2 style="font-size:2rem;">Project overview</h2>
+
+    <p>
+      An episode of Fourth Read, a young adult literature
+      podcast exploring books through their connections
+      to the experiences, decisions and interests of
+      teenage readers.
+    </p>
+
+    <p>
+      This episode introduces three novels about characters
+      whose expectations for their futures are interrupted
+      by unexpected circumstances. Through conversational
+      booktalks, the episode invites listeners to consider
+      the relationship between identity, family,
+      responsibility and personal choice.
+    </p>
+
+    <p>
+      <strong>Focus:</strong>
+      Reader engagement, young adult literature,
+      audio storytelling and accessible digital media.
+    </p>
+
+    <!-- PODCAST PLAYER -->
+
+    <section class="artifact" aria-labelledby="listen-heading">
+
+      <h2 id="listen-heading">Listen to the episode</h2>
+
+      <div class="podcast-feature">
+
+        <p class="meta">Fourth Read / Podcast</p>
+
+        <h3>Well, That Wasn’t Planned</h3>
+
+        <p>Hosted by Riley Sellers</p>
+
+        <audio
+          id="podcast-audio"
+          controls
+          preload="metadata"
+          src="assets/booktalk.m4a">
+
+          Your browser does not support embedded audio.
+          Use the download link below to listen.
+
+        </audio>
+
+        <div class="podcast-actions">
+
+          <a
+            class="cta plain"
+            href="assets/booktalk.m4a"
+            download>
+            Download audio
+          </a>
+
+          <a
+            class="cta plain"
+            href="#transcript">
+            Read transcript
+          </a>
+
+        </div>
+
+        <p
+          id="playback-status"
+          class="playback-status"
+          role="status">
+        </p>
+
+      </div>
+
+      <!-- EPISODE CHAPTERS -->
+
+      <h3>Episode chapters</h3>
+
+      <p>
+        Select a chapter to jump to that part of the recording.
+      </p>
+
+      <div class="chapter-list">
+
+        <button
+          type="button"
+          class="chapter-button"
+          data-time="0">
+
+          <span class="chapter-time">00:00</span>
+
+          <span class="chapter-label">
+            Introduction
+          </span>
+
+        </button>
+
+        <button
+          type="button"
+          class="chapter-button"
+          data-time="41">
+
+          <span class="chapter-time">00:41</span>
+
+          <span class="chapter-label">
+            <em>If I Stay</em>
+            <small>Gayle Forman</small>
+          </span>
+
+        </button>
+
+        <button
+          type="button"
+          class="chapter-button"
+          data-time="149">
+
+          <span class="chapter-time">02:29</span>
+
+          <span class="chapter-label">
+            <em>Clap When You Land</em>
+            <small>Elizabeth Acevedo</small>
+          </span>
+
+        </button>
+
+        <button
+          type="button"
+          class="chapter-button"
+          data-time="276">
+
+          <span class="chapter-time">04:36</span>
+
+          <span class="chapter-label">
+            <em>Firekeeper’s Daughter</em>
+            <small>Angeline Boulley</small>
+          </span>
+
+        </button>
+
+        <button
+          type="button"
+          class="chapter-button"
+          data-time="396">
+
+          <span class="chapter-time">06:36</span>
+
+          <span class="chapter-label">
+            Closing
+          </span>
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- ACCESSIBLE TRANSCRIPT -->
+
+    <section
+      class="artifact"
+      id="transcript"
+      aria-labelledby="transcript-heading">
+
+      <p class="meta">Accessible media / Transcript</p>
+
+      <h2 id="transcript-heading">Read the transcript</h2>
+
+      <p>
+        The full transcript is available below.
+        Expand individual sections or read the entire episode.
+        Select any timestamp to seek to that point in the recording.
+      </p>
+
+      <div class="podcast-actions">
+
+        <a
+          class="cta plain"
+          href="https://docs.google.com/document/d/1nEtkEkSC5IeABQRsTjJVjSpXyH1aqDhGKH9Kx8j3Suk/edit?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer">
+          Open transcript in Google Docs ↗
+        </a>
+
+        <a
+          class="cta plain"
+          href="https://docs.google.com/document/d/1nEtkEkSC5IeABQRsTjJVjSpXyH1aqDhGKH9Kx8j3Suk/export?format=pdf"
+          target="_blank"
+          rel="noopener noreferrer">
+          Download transcript PDF
+        </a>
+
+      </div>
+
+      <div class="transcript-controls">
+
+        <button type="button" id="expand-transcript">
+          Expand all sections
+        </button>
+
+        <button type="button" id="collapse-transcript">
+          Collapse all sections
+        </button>
+
+        <button type="button" id="print-transcript">
+          Print transcript
+        </button>
+
+      </div>
+
+      <div id="transcript-sections"></div>
+
+      <noscript>
+
+        <p>
+          Interactive transcripts require JavaScript.
+          Please use the Google Docs or PDF transcript
+          link above to read the complete episode.
+        </p>
+
+      </noscript>
+
+      <aside class="accessibility-note">
+
+        <strong>Accessibility:</strong>
+
+        This episode is available in audio and written
+        formats. The transcript includes timestamps
+        and section headings to support independent
+        reading and alternative access to the recording.
+        The audio player includes standard playback controls.
+
+      </aside>
+
+    </section>
+
+  </main>
+
+  <footer class="wrap">
+
+    <a href="index.html">Riley Sellers</a>
+
+    ·
+
+    <a href="https://sites.google.com/view/rileysellersmlisportfolio/home">
+      USC academic portfolio
+    </a>
+
+    ·
+
+    <a href="https://www.linkedin.com/in/rileydsellers">
+      LinkedIn
+    </a>
+
+  </footer>
+
+  <script>
+
+    const transcriptData = [
+
+      {
+        title: "Introduction",
+        start: "00:00",
+        lines: [
+
+          ["00:00", `Welcome back to Fourth Read, the podcast where I get a little too invested in fictional people's lives.`],
+
+          ["00:09", `I'm Riley. I want to talk about the future today. Specifically, how much time we spend planning for it when we're teenagers.`],
+
+          ["00:17", `Everyone wants to know what college you're going to, what career you're interested in, where you see yourself in 10 years, which are pretty big questions to ask someone who still needs permission to use the bathroom.`],
+
+          ["00:28", `I've picked three books with characters who have a lot of those same questions. They've got interests, relationships, and plans they're excited about. And in each story, something happens that forces them to reconsider what they thought their lives were going to look like.`]
+
+        ]
+      },
+
+      {
+        title: "If I Stay | Gayle Forman",
+        start: "00:41",
+        lines: [
+
+          ["00:41", `First up is If I Stay by Gayle Forman.`],
+
+          ["00:44", `Mia Hall is 17, she's a cellist, she's got a shot at Juilliard, and she's dating Adam, whose rock band is finally taking off. Things are going pretty well, except she's not sure what happens to their relationship if music takes them in different directions.`],
+
+          ["00:58", `Then school gets canceled for snow. Her family decides to go visit some friends and goes on a drive. But while they're on that drive, they're in a horrific car accident.`],
+
+          ["01:08", `Mia finds herself outside of her own body. She's watching the emergency responders, following doctors throughout the hospital, and overhearing conversations about what happened to her family. But nobody can see her, nobody can hear her. And then throughout that process, she gets to decide whether to wake up and face whatever's waiting for her or let go.`],
+
+          ["01:26", `The story is told between Mia being in the hospital and flashing back into her memories. We meet her family, spend time with Adam, and get to know the girl who existed before that morning.`],
+
+          ["01:36", `I was sitting here thinking, obviously, Mia needs to wake up. She's only 17. She has people who love her. She's worked so hard for her future. But I'm also not the one waking up in that hospital bed.`],
+
+          ["01:48", `And I think that's what really sold me into the story and felt relatable is that we all have decisions we're trying to make: college, relationships, careers, what we're doing after graduation. And everybody also has an opinion. Sometimes you want their advice. Sometimes you really don't.`],
+
+          ["02:05", `But no matter how you weigh them, you're the one who has to live with a decision and you don't get to know how it'll turn out beforehand.`],
+
+          ["02:12", `Forman gives us a chance to hear Mia think through her options, consider the thoughts of those who love her, and decide if she's willing to live through her new version of life. Literally.`],
+
+          ["02:22", `By the end, even now, I'm not sure what I would do in her position.`],
+
+          ["02:27", `That's If I Stay by Gayle Forman.`]
+
+        ]
+      },
+
+      {
+        title: "Clap When You Land | Elizabeth Acevedo",
+        start: "02:29",
+        lines: [
+
+          ["02:29", `Next up is Clap When You Land by Elizabeth Acevedo.`],
+
+          ["02:32", `Yahaira is 16, lives in New York City, and is a former chess champion. She's got a girlfriend named Dre. She does well in school and hasn't exactly been on speaking terms with her dad lately.`],
+
+          ["02:43", `Camino is also 16, but she lives in the Dominican Republic. She's a talented swimmer, helps her aunt deliver babies, and wants to become a doctor. She's counting on her dad to pay for college, and every summer she looks forward to his visits from New York. Except this summer, when his plane crashes on the way there.`],
+
+          ["03:02", `Yahaira and Camino, turns out they're sisters. They have the same father who had two different families and no one knew about each other.`],
+
+          ["03:10", `Now, imagine finding out you have a sister because your father died. You probably have 1,000 different questions and the one person who can answer them isn't around.`],
+
+          ["03:21", `Camino remembers a dad who made time for her every summer. Yahaira had already found out he was keeping secrets, and their relationship was pretty strained before he died. They both loved him, but their memories of him are different.`],
+
+          ["03:35", `The book switches between their perspectives and is written in verse. We get to know both girls separately, including what they're thinking about their father, what they hope to do with their lives and how they get there, and how they're processing everything that's happened.`],
+
+          ["03:48", `Camino's also worried about paying for school and whether she'll have the opportunity she worked for. Yahaira has her own questions about her family and why her father kept so much from her.`],
+
+          ["04:01", `I love this story because it's relatable to me. I genuinely know what it's like to have a sister you've never met. It's a strange thing knowing you're related to someone but having no idea who they are as a person. You don't know if you'd get along, if you'd have anything in common, or if they'd even want to get to know you.`],
+
+          ["04:19", `I think that's why I was so interested in Camino and Yahaira's story. I could not wait to see what would happen when they finally had the chance to meet.`],
+
+          ["04:27", `If you haven't tried a novel written in poetry or you enjoy stories about family secrets and relationships that get complicated fast, give Clap When You Land by Elizabeth Acevedo a try.`]
+
+        ]
+      },
+
+      {
+        title: "Firekeeper's Daughter | Angeline Boulley",
+        start: "04:36",
+        lines: [
+
+          ["04:36", `Last up is Firekeeper's Daughter by Angeline Boulley.`],
+
+          ["04:39", `Daunis Fontaine is 18, lives in Michigan's Upper Peninsula, and is a great hockey player who loves science. She planned to study medicine in college, but after losing her uncle and dealing with her grandmother's health problems, she decides to stay home with her family.`],
+
+          ["04:54", `Daunis is biracial with Ojibwe and white family roots. She's close to her Ojibwe community, though sometimes she's struggled with where she fits in.`],
+
+          ["05:02", `She's also caught the attention of Jamie, the charming new guy on her brother's hockey team. Daunis likes him, but she's noticed a few things about him that don't quite add up. Then she witnesses her best friend's murder. And those little things about Jamie, they become a lot more important.`],
+
+          ["05:21", `Daunis ends up helping the FBI investigate a dangerous drug operation in her community. They need someone who knows the people involved and her knowledge of chemistry and traditional medicine makes her especially useful.`],
+
+          ["05:33", `We get to watch Daunis work through the case. She's intelligent, questioning information, follows leads, and challenges the FBI's decisions about a community they don't understand.`],
+
+          ["05:44", `The problem is that she knows these people personally. Some are friends, some are family, and now she's supposed to act completely normal while secretly investigating them. I don't know how anyone manages that without looking suspicious themselves.`],
+
+          ["05:58", `I also enjoyed how Boulley incorporates Ojibwe language, traditions, and teachings into Daunis' everyday life. We see her use what she's learned from her elders alongside her scientific knowledge to investigate the case.`],
+
+          ["06:10", `But even with everything she knows, Daunis still has to figure out whom she can trust and what to do with the information she finds.`],
+
+          ["06:18", `Fair warning, this book discusses some pretty heavy subjects, so I'd recommend it for older teens and more mature young adult readers.`],
+
+          ["06:26", `If you like mysteries, a little bit of romance, and trying to figure out who's lying before the characters do, check out Firekeeper's Daughter by Angeline Boulley.`]
+
+        ]
+      },
+
+      {
+        title: "Closing",
+        start: "06:36",
+        lines: [
+
+          ["06:36", `So, three books, three very different stories, and life not going to plan.`],
+
+          ["06:41", `In If I Stay by Gayle Forman, Mia has to make the decision about her own future. In Clap When You Land by Elizabeth Acevedo, Camino and Yahaira are dealing with decisions that their father made for them. In Firekeeper's Daughter by Angeline Boulley, Daunis has to think about how her choices might affect the people around her.`],
+
+          ["06:57", `Stories like these are worth reading and talking about. We can relate to having ideas, dreams, or plans that didn't quite work out. Figuring out what to do with that uncertainty can be the hardest part.`],
+
+          ["07:07", `If any of these stories caught your attention, I hope you'll give one a read and see what you think.`],
+
+          ["07:11", `That's all for this episode of Fourth Read. I'm Riley. Thanks for listening, and I'll catch you in the next one.`]
+
+        ]
+      }
+
+    ];
+
+
+    // BUILD THE TRANSCRIPT
+
+    const transcriptContainer =
+      document.getElementById("transcript-sections");
+
+    function timestampToSeconds(timestamp) {
+
+      const parts = timestamp.split(":").map(Number);
+
+      return parts[0] * 60 + parts[1];
+
+    }
+
+    transcriptData.forEach((section) => {
+
+      const details = document.createElement("details");
+
+      details.className = "transcript-section";
+
+      const summary = document.createElement("summary");
+
+      summary.textContent =
+        section.start + " | " + section.title;
+
+      details.appendChild(summary);
+
+      const content = document.createElement("div");
+
+      content.className = "transcript-content";
+
+      section.lines.forEach(([time, text]) => {
+
+        const line = document.createElement("div");
+
+        line.className = "transcript-line";
+
+        const timestamp = document.createElement("button");
+
+        timestamp.type = "button";
+
+        timestamp.className = "timestamp";
+
+        timestamp.textContent = time;
+
+        timestamp.dataset.time =
+          timestampToSeconds(time);
+
+        timestamp.setAttribute(
+          "aria-label",
+          "Seek to " + time + " in the recording"
+        );
+
+        const paragraph = document.createElement("p");
+
+        paragraph.textContent = text;
+
+        line.appendChild(timestamp);
+
+        line.appendChild(paragraph);
+
+        content.appendChild(line);
+
+      });
+
+      details.appendChild(content);
+
+      transcriptContainer.appendChild(details);
+
+    });
+
+
+    // AUDIO SEEKING
+
+    const audio =
+      document.getElementById("podcast-audio");
+
+    const status =
+      document.getElementById("playback-status");
+
+    let pendingSeek = null;
+
+    function formatTime(seconds) {
+
+      const minutes = Math.floor(seconds / 60);
+
+      const remainder = Math.floor(seconds % 60);
+
+      return String(minutes).padStart(2, "0") +
+        ":" +
+        String(remainder).padStart(2, "0");
+
+    }
+
+    function seekToTime(seconds) {
+
+      if (audio.readyState === 0) {
+
+        pendingSeek = seconds;
+
+        status.textContent =
+          "Loading recording at " + formatTime(seconds) + ".";
+
+        audio.load();
+
+        return;
+
+      }
+
+      try {
+
+        audio.currentTime = Number.isFinite(audio.duration)
+          ? Math.min(seconds, audio.duration)
+          : seconds;
+
+        status.textContent =
+          "Recording positioned at " +
+          formatTime(audio.currentTime) + ".";
+
+      } catch (error) {
+
+        status.textContent =
+          "Unable to seek. Use the audio player's playback controls.";
+
+      }
+
+    }
+
+    audio.addEventListener("loadedmetadata", () => {
+
+      if (pendingSeek !== null) {
+
+        const seconds = pendingSeek;
+
+        pendingSeek = null;
+
+        seekToTime(seconds);
+
+      }
+
+    });
+
+    audio.addEventListener("error", () => {
+
+      pendingSeek = null;
+
+      status.textContent =
+        "The audio could not be loaded. Try the audio download link.";
+
+    });
+
+    document.querySelectorAll("[data-time]").forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        seekToTime(Number(button.dataset.time));
+
+      });
+
+    });
+
+
+    // EXPAND AND COLLAPSE TRANSCRIPT
+
+    const sections =
+      document.querySelectorAll(".transcript-section");
+
+    document.getElementById("expand-transcript")
+      .addEventListener("click", () => {
+
+        sections.forEach(section => {
+
+          section.open = true;
+
+        });
+
+      });
+
+    document.getElementById("collapse-transcript")
+      .addEventListener("click", () => {
+
+        sections.forEach(section => {
+
+          section.open = false;
+
+        });
+
+      });
+
+
+    // PRINTING
+
+    let previousSectionStates = [];
+
+    window.addEventListener("beforeprint", () => {
+
+      previousSectionStates =
+        Array.from(sections).map(section => section.open);
+
+      sections.forEach(section => {
+
+        section.open = true;
+
+      });
+
+    });
+
+    window.addEventListener("afterprint", () => {
+
+      sections.forEach((section, index) => {
+
+        section.open = previousSectionStates[index];
+
+      });
+
+    });
+
+    document.getElementById("print-transcript")
+      .addEventListener("click", () => {
+
+        window.print();
+
+      });
+
+  </script>
+
+</body>
+
+</html>
